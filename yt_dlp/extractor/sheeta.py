@@ -714,7 +714,7 @@ class SheetaEmbedIE(InfoExtractor):
         self._extract_base_info(channel_id)
 
         data_json = self._call_api(
-            f'video_pages/{content_code}', content_code, headers={'fc_use_device': 'null'},
+            f'video_pages/{content_code}', content_code, headers={'fc_site_id': self._FANCLUB_SITE_ID_INFO, 'fc_use_device': 'null'},
             note='Fetching video page info', errnote='Unable to fetch video page info',
         )['data']['video_page']
 
