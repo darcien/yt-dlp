@@ -643,7 +643,7 @@ class SheetaEmbedIE(InfoExtractor):
             return self._call_api(path, item_id, headers=headers, **kwargs)
         except ExtractorError as e:
             if not isinstance(e.cause, HTTPError) or e.cause.status not in expected_code_msg:
-                raise e
+                raise
             self.raise_login_required('%s (%d)' % (
                 expected_code_msg[e.cause.status], e.cause.status), metadata_available=True, method=self._LOGIN_METHOD)
             if e.cause.status == 401:
